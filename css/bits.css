@@ -106,7 +106,7 @@
   left: 1.528%;
   top: 0;
   width: 96.944%;
-  height: 41.9280%;
+  height: 41.9333%;
   border: 0.5px solid #222;
   border-top: none;
 }
@@ -114,9 +114,9 @@
 .bits-canvas__dark-rect {
   position: absolute;
   left: 0;
-  top: 41.9280%;
+  top: 41.9333%;
   width: 100%;
-  height: 58.0720%;
+  height: 58.0667%;
   background: #0d0d0d;
 }
 
