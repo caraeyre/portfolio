@@ -861,3 +861,49 @@ video[data-src] {
   #project-civicus { --split: 50%; }
   #project-arkology { --split: 51%; }
 }
+
+/* back-to-top: same arrow as the bits-and-bobs page, at the end of the stacked project
+   list. Only below the carousel breakpoint — at desktop widths the projects swap in place
+   and loop, so there is no "bottom" to come back up from. */
+.projects-page__footer {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .projects-page__footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 20px;
+    background: #0d0d0d;
+  }
+}
+
+.projects-page__top-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-bottom: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  color: #f2f2f2;
+  opacity: 0.75;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.projects-page__top-btn:hover,
+.projects-page__top-btn:focus-visible {
+  opacity: 1;
+  color: var(--color-orange);
+}
+
+.projects-page__top-btn svg {
+  display: block;
+  width: 14px;
+  height: 8px;
+}

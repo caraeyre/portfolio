@@ -386,4 +386,13 @@
   document.querySelectorAll('.project__page-row--videos').forEach((row) => wireGatedVideo(row, { relay: true }));
   // PCP's and Arkology's video+image rows: one looping clip apiece.
   document.querySelectorAll('.project__page-row--gated-video').forEach((row) => wireGatedVideo(row, { relay: false }));
+
+  // back-to-top arrow at the end of the stacked list (mobile only — see projects.css).
+  // The project list scrolls inside the stage, not the window, so scroll the stage.
+  const topBtn = document.querySelector('[data-scroll-top]');
+  if (topBtn) {
+    topBtn.addEventListener('click', () => {
+      stage.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 })();
