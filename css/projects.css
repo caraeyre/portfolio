@@ -669,7 +669,11 @@ video[data-src] {
 @media (min-width: 900px) {
   .project__page-row--gated-video video {
     width: auto;
-    height: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    align-self: center;
+    min-width: 0;
     object-fit: contain;
   }
 }
@@ -722,11 +726,18 @@ video[data-src] {
     object-fit: contain;
   }
 
+  /* height:auto + max-height (instead of height:100%) so that when a row is too narrow and
+     an image has to shrink sideways, its height shrinks with it — the image box always keeps
+     the artwork's own proportions, so the border on dark projects stays flush against the
+     artwork instead of around a band of contain letterboxing. */
   .project__page-row img {
     flex: 0 1 auto;
     min-width: 0;
     width: auto;
-    height: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    align-self: center;
     object-fit: contain;
   }
 
@@ -906,4 +917,12 @@ video[data-src] {
   display: block;
   width: 14px;
   height: 8px;
+}
+
+/* dark projects: every bordered image/video box now keeps its artwork's proportions (see the
+   row rules above), so filling it edge to edge with cover only trims sub-pixel rounding —
+   this is what stops a hairline of dark background showing between artwork and border. */
+.project--dark .project__media img,
+.project--dark .project__media video {
+  object-fit: cover;
 }

@@ -166,8 +166,12 @@ video[data-src] {
   display: block;
 }
 
+/* bordered pieces fill their box edge to edge (cover, not contain), so the white border
+   always sits flush against the artwork. Each box is already drawn at its image's own
+   proportions, so at most a fraction of a pixel is cropped — but with contain, those
+   rounding differences showed up as a thin dark gap between the image and its border. */
 .bits-item--bordered img,
-.bits-item--bordered video { border: 1px solid #f2f2f2; }
+.bits-item--bordered video { border: 1px solid #f2f2f2; object-fit: cover; }
 
 /* the whole collage scales down with viewport width, but a fixed-px border doesn't —
    so on narrow screens the same border reads much thicker relative to the now-smaller
